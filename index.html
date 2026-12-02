@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Afiliasi &amp; Reward</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --soft: #f4f7fb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #0b74de;
+      --blue-dark: #0959ab;
+      --blue-soft: #e8f1fc;
+      --green: #16a34a;
+      --border: #e2e8f0;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 98px;
+      line-height: 1.5;
+    }
+
+    /* Sticky Top Ticker + Corner Info */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(238, 244, 252, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d5e4f7;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ticker-pill {
+      flex: 1;
+      min-width: 0;
+      background: #ffffff;
+      border: 1px solid #d7e6f8;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .top-info-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .label-top {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .balance-big {
+      text-align: center;
+      font-size: 38px;
+      font-weight: 800;
+      color: #091526;
+      margin-bottom: 14px;
+    }
+
+    .info-panel {
+      background: var(--soft);
+      border: 1px solid #e6edf5;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+
+    .info-panel strong {
+      display: block;
+      color: #0f172a;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .methods {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .fee {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-locked {
+      background: #cbd5e1;
+      color: #ffffff;
+    }
+
+    .btn-ready {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-secondary {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      margin-top: 8px;
+      padding: 11px 14px;
+      font-size: 13px;
+    }
+
+    .sub-text {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 11px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #091526;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .ref-link-box {
+      border: 1.5px dashed #93c5fd;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 13px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+
+    .ref-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .ref-code-row strong {
+      color: #0f172a;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guide-list {
+      font-size: 13.8px;
+      color: #334155;
+    }
+
+    .guide-list p,
+    .guide-list ul {
+      margin-top: 10px;
+    }
+
+    .guide-list ul {
+      padding-left: 20px;
+    }
+
+    .guide-list li {
+      margin-bottom: 4px;
+    }
+
+    .invite-card {
+      margin-top: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e8f2fc 0%, #f5f9ff 100%);
+      border: 1px solid #cfe2f7;
+      padding: 16px;
+    }
+
+    .invite-top-tag {
+      display: inline-block;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .invite-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .invite-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0b192c;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .invite-desc {
+      font-size: 12px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .invite-pill-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    .invite-box-right {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .invite-box-right .small-head {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .invite-reward-badge {
+      display: inline-block;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    .download-row {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .download-link {
+      color: var(--blue);
+      font-weight: 700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 13px;
+    }
+
+    .caption-sample {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.8px;
+      color: #475569;
+      text-align: center;
+    }
+
+    .caption-sample .ref-highlight {
+      color: var(--blue);
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .soft-note {
+      margin-top: 14px;
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #475569;
+      text-align: center;
+    }
+
+    .channel-task-box {
+      margin-top: 14px;
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .channel-task-box p {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .channel-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .redeem-sub {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    .redeem-sub a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .redeem-input {
+      width: 100%;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .redeem-input:focus {
+      border-color: var(--blue);
+    }
+
+    .rating-box {
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    .stars {
+      font-size: 24px;
+      letter-spacing: 4px;
+      color: #f59e0b;
+      margin-bottom: 4px;
+    }
+
+    .stars .dim {
+      color: #cbd5e1;
+    }
+
+    .rating-count {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .floating-channel-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(14px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.8px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Ticker + Corner Info -->
+  <header class="topbar">
+    <div class="ticker-pill" id="tickerBox">D***g mencairkan Rp265.000 (DANA)</div>
+    <button
+      type="button"
+      class="top-info-btn"
+      title="Saluran Info"
+      aria-label="Buka Saluran Info"
+      onclick="openCornerChannel()"
+    >
+      i
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Saldo & WD -->
+    <section class="card">
+      <div class="label-top">TOTAL PENDAPATAN</div>
+      <div class="balance-big" id="balanceDisplay">Rp0</div>
+
+      <div class="info-panel">
+        <strong>Pencairan komisi maksimal sekali sehari</strong>
+        <span>Min. Rp105.000 - Maks. Rp500.000</span>
+        <div class="methods">Mendukung DANA | BCA | PAYPAL</div>
+        <div class="fee">Potongan admin<br />DANA: Rp5.000 | BCA: Rp5.000 | PAYPAL: 5%</div>
+      </div>
+
+      <button type="button" class="btn btn-locked" id="wdBtn" onclick="handleWithdraw()">
+        CAIRKAN PENDAPATAN
+      </button>
+      <p class="sub-text">Scroll ke bawah dan klaim bonus saluran / kode redeem!</p>
+    </section>
+
+    <!-- Tautan Afiliasi Unik per User (Tetap ke Domain Kita) -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">🔗 Tautan Afiliasi Kamu</h2>
+        <span class="badge">Link Unik</span>
+      </div>
+
+      <div class="ref-code-row">
+        <span>Kode Kamu: <strong id="userCodeLabel">REF01</strong></span>
+        <button type="button" class="mini-btn" onclick="generateNewUserCode()">🔄 Kode Baru</button>
+      </div>
+
+      <div class="ref-link-box" id="refLinkDisplay">https://example.pages.dev/#affiliate=REF01</div>
+
+      <button type="button" class="btn btn-primary" onclick="copyAffiliateLink()">
+        📋 SALIN TAUTAN
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="copyInviteCaption()">
+        ✉️ Salin Caption + Tautan WA
+      </button>
+    </section>
+
+    <!-- Cara Membagikan -->
+    <section class="card">
+      <h2 class="section-title">💡 Cara membagikan tautan afiliasi</h2>
+      <div class="guide-list">
+        <p><strong>1.</strong> Salin tautan afiliasi kamu melalui tombol salin tautan di atas. Setelah itu ikuti langkah kedua di bawah ini.</p>
+        <p><strong>2.</strong> Bagikan kartu undangan di bawah ke status WA dan gunakan kalimat ajakan menarik. Contoh:</p>
+
+        <div class="invite-card">
+          <span class="invite-top-tag">🔗 Program Afiliasi</span>
+          <div class="invite-grid">
+            <div>
+              <div class="invite-title">Share Link Undangan!</div>
+              <p class="invite-desc">Undang temanmu lewat tautan unikmu dan kumpulkan komisi sesuai ketentuan.</p>
+              <span class="invite-pill-btn">Bagikan link sekarang!</span>
+            </div>
+            <div class="invite-box-right">
+              <div class="small-head">1 Orang Diundang</div>
+              <div style="font-size: 20px;">👤 → 🪙</div>
+              <div class="invite-reward-badge">Rp 5.000</div>
+              <div style="font-size: 10px; color: #64748b; margin-top: 6px;">Makin banyak dibagikan, makin besar peluangnya</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-row">
+          Unduh gambar ini? <button type="button" class="download-link" onclick="downloadInvitePoster()">Klik disini</button>
+        </div>
+
+        <div class="caption-sample">
+          Cuma bagikan tautan afiliasi ke status WA bisa dapetin komisi Rp100.000 hingga Rp500.000 sehari! Yuk ikuti program afiliasi dengan kode undanganku:<br />
+          <span class="ref-highlight" id="sampleRefText">https://example.pages.dev/#affiliate=REF01</span>
+        </div>
+
+        <p style="margin-top: 14px;">
+          <strong>Tips:</strong> Makin menarik kalimat ajakanmu maka makin banyak yang klik. Makin banyak klik, makin besar komisi yang kamu dapatkan! Tag grup disarankan!
+        </p>
+
+        <p style="margin-top: 14px;">
+          <strong>3.</strong> Cairkan komisi setelah total pendapatan menyentuh <strong>Rp105.000</strong> atau lebih (Maks. <strong>Rp500.000</strong>).
+        </p>
+
+        <p style="margin-top: 10px;"><strong>Estimasi pendapatan:</strong></p>
+        <ul>
+          <li>1 Teman di undang = Rp5.000</li>
+          <li>50 Teman di undang = Rp250.000</li>
+          <li>100 Teman di undang = Rp500.000</li>
+        </ul>
+
+        <div class="soft-note">
+          Mengingat batas pencairan hanya bisa dilakukan sekali sehari, pastikan kamu sudah memaksimalkan progres sebelum mengajukan pencairan komisi.
+        </div>
+      </div>
+    </section>
+
+    <!-- Syarat & Ketentuan + Saluran Bawah Otomatis Berganti -->
+    <section class="card">
+      <h2 class="section-title">🔔 Syarat &amp; Ketentuan Layanan</h2>
+      <p style="font-size: 13.5px; color: #334155;">
+        Pendapatan tidak akan diberikan jika sistem mendeteksi aktivitas kecurangan seperti klik tautan milik sendiri. Pastikan tautan afiliasi kamu dibagikan secara sah dan tunggu proses verifikasi apabila saldo belum bertambah.
+      </p>
+
+      <div class="soft-note">
+        <strong>Tips:</strong> Jika terjadi kendala atau komisi belum tampil, silakan <em>refresh</em> halaman.
+      </div>
+
+      <div class="channel-task-box">
+        <p id="channelStepText">Ikuti 5 saluran WA lagi dan dapatkan Rp10.000</p>
+        <button type="button" class="channel-btn" id="channelStepBtn" onclick="openNextChannelTask()">
+          Ikuti saluran
+        </button>
+      </div>
+    </section>
+
+    <!-- Masukan Kode Redeem + Rating -->
+    <section class="card">
+      <h2 class="section-title">🎁 Masukan kode redeem</h2>
+      <p class="redeem-sub">
+        1 kode redeem = Rp500 - Rp50.000. Dapatkan kode redeem?
+        <a href="#redeem-channel" onclick="openRedeemChannelLink(event)">Klik disini</a>
+      </p>
+
+      <input
+        type="text"
+        class="redeem-input"
+        id="redeemInput"
+        placeholder="MASUKAN KODE REDEEM"
+        maxlength="32"
+      />
+
+      <button type="button" class="btn btn-primary" onclick="handleRedeem()">
+        🎁 REDEEM
+      </button>
+
+      <div class="rating-box">
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span class="dim">★</span>
+        </div>
+        <div class="rating-count">61.870 penilaian</div>
+        <div class="footer-note">© 2026 Official Platform | Afiliasi Bagikan Tautan</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pojok Kanan Bawah: Saluran Info -->
+  <button
+    type="button"
+    class="floating-channel-btn"
+    title="Saluran WA Info"
+    aria-label="Saluran WA Info"
+    onclick="openCornerChannel()"
+  >
+    💬
+  </button>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI SALURAN, NOTIFIKASI PENCAIRAN & KODE REDEEM
+    // =========================================================================
+    const CONFIG = {
+      // Saluran khusus saat klik "Klik disini" pada bagian Masukan kode redeem
+      REDEEM_CHANNEL: "https://whatsapp.com/channel/0029Vb9HVBREFeXgEyXzWH3l",
+
+      // 5 Saluran di bagian bawah (otomatis pindah ke saluran berikutnya setiap diklik)
+      BOTTOM_CHANNELS: [
+        "https://whatsapp.com/channel/0029VbEqtu9DzgTGBWaI8j19",
+        "https://whatsapp.com/channel/0029VbDjyC32kNFiw88e2b2w",
+        "https://whatsapp.com/channel/0029VbESswR2P59jHdjI1Q0g",
+        "https://whatsapp.com/channel/0029VbEM9PHDjiOWrwEgeU2s",
+        "https://whatsapp.com/channel/0029Vb9fxib0AgWJ53QihR05"
+      ],
+
+      // Saluran di pojok (tombol "i" atas kanan & tombol bulat bawah kanan)
+      CORNER_CHANNELS: [
+        "https://whatsapp.com/channel/0029VbEqtu9DzgTGBWaI8j19",
+        "https://whatsapp.com/channel/0029VbDjyC32kNFiw88e2b2w",
+        "https://whatsapp.com/channel/0029VbESswR2P59jHdjI1Q0g",
+        "https://whatsapp.com/channel/0029VbEM9PHDjiOWrwEgeU2s",
+        "https://whatsapp.com/channel/0029Vb9fxib0AgWJ53QihR05"
+      ],
+
+      // Pencairan di atas (maju bergantian + bisa bertambah variasi baru)
+      PAYOUT_FEED: [
+        "D***g mencairkan Rp265.000 (DANA)",
+        "O***t mencairkan Rp380.000 (DANA)",
+        "O***s mencairkan Rp105.000 (DANA)",
+        "R***a mencairkan Rp150.000 (BCA)",
+        "N***l mencairkan Rp320.000 (DANA)"
+      ],
+
+      // Nominal klaim per klik saluran bawah
+      STEP_BONUS: 2000,
+      MIN_WITHDRAW: 105000,
+
+      // Kode redeem aktif
+      REDEEM_CODES: {
+        "SALURAN10K": 10000,
+        "REDEEM5K": 5000,
+        "CUAN25K": 25000
+      }
+    };
+
+    const STORE = {
+      BALANCE: "web_aff_sal_balance_v3",
+      USER_CODE: "web_aff_sal_user_code_v3",
+      BOTTOM_IDX: "web_aff_sal_bottom_idx_v3",
+      CORNER_IDX: "web_aff_sal_corner_idx_v3",
+      TICKER_IDX: "web_aff_sal_ticker_idx_v3",
+      USED_REDEEM: "web_aff_sal_used_redeem_v3"
+    };
+
+    function formatRp(n) {
+      return "Rp" + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
+    }
+
+    function getBalance() {
+      const v = parseInt(localStorage.getItem(STORE.BALANCE) || "0", 10);
+      return Number.isNaN(v) ? 0 : v;
+    }
+
+    function setBalance(v) {
+      const clean = Math.max(0, parseInt(v, 10) || 0);
+      localStorage.setItem(STORE.BALANCE, String(clean));
+      renderBalance();
+    }
+
+    function renderBalance() {
+      const bal = getBalance();
+      document.getElementById("balanceDisplay").textContent = formatRp(bal);
+      const wd = document.getElementById("wdBtn");
+      wd.className = bal >= CONFIG.MIN_WITHDRAW ? "btn btn-ready" : "btn btn-locked";
+    }
+
+    // Kode unik masing-masing pengguna, tetap mengarah ke domain web kita
+    function randomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "U";
+      for (let i = 0; i < 6; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function getUserCode() {
+      let code = localStorage.getItem(STORE.USER_CODE);
+      if (!code) {
+        code = randomCode();
+        localStorage.setItem(STORE.USER_CODE, code);
+      }
+      return code;
+    }
+
+    function generateNewUserCode() {
+      const fresh = randomCode();
+      localStorage.setItem(STORE.USER_CODE, fresh);
+      renderUserLink();
+      showToast(`Kode referral baru dibuat: ${fresh}`);
+    }
+
+    function getUserAffiliateUrl() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#affiliate=${getUserCode()}`;
+    }
+
+    function renderUserLink() {
+      const code = getUserCode();
+      const url = getUserAffiliateUrl();
+      document.getElementById("userCodeLabel").textContent = code;
+      document.getElementById("refLinkDisplay").textContent = url;
+      document.getElementById("sampleRefText").textContent = url;
+    }
+
+    async function copyToClipboard(text, msg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch (_) {
+        const tmp = document.createElement("textarea");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        showToast(msg);
+      }
+    }
+
+    function copyAffiliateLink() {
+      copyToClipboard(getUserAffiliateUrl(), "Tautan afiliasi kamu berhasil disalin!");
+    }
+
+    function copyInviteCaption() {
+      const text = `Cuma bagikan tautan afiliasi ke status WA bisa dapetin komisi Rp100.000 hingga Rp500.000 sehari! Yuk ikuti program afiliasi dengan kode undanganku: ${getUserAffiliateUrl()}`;
+      copyToClipboard(text, "Caption & tautan berhasil disalin!");
+    }
+
+    // Unduh gambar poster undangan otomatis dengan kode user
+    function downloadInvitePoster() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 500;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#e8f2fc";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#0b74de";
+      ctx.beginPath();
+      ctx.roundRect(45, 42, 230, 44, 22);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("Program Afiliasi", 76, 71);
+
+      ctx.fillStyle = "#0b192c";
+      ctx.font = "bold 54px sans-serif";
+      ctx.fillText("Share Link", 45, 165);
+      ctx.fillStyle = "#0b74de";
+      ctx.fillText("Undangan!", 45, 228);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "25px sans-serif";
+      ctx.fillText("Undang temanmu lewat tautan unik", 45, 285);
+      ctx.fillText("dan kumpulkan komisi harian!", 45, 320);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(45, 360, 430, 88, 16);
+      ctx.fill();
+
+      ctx.fillStyle = "#0b74de";
+      ctx.font = "bold 20px monospace";
+      ctx.fillText(`Kode: ${getUserCode()}`, 68, 397);
+      ctx.fillStyle = "#475569";
+      ctx.font = "16px sans-serif";
+      ctx.fillText(getUserAffiliateUrl(), 68, 427);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(515, 70, 340, 360, 24);
+      ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("1 Orang Diundang", 565, 130);
+
+      ctx.fillStyle = "#0b74de";
+      ctx.font = "bold 34px sans-serif";
+      ctx.fillText("👤 → 🪙", 595, 215);
+
+      ctx.fillStyle = "#0b74de";
+      ctx.beginPath();
+      ctx.roundRect(585, 255, 200, 52, 12);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("Rp 5.000", 632, 290);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "18px sans-serif";
+      ctx.fillText("Bagikan ke Status WA & Grup", 560, 365);
+
+      const link = document.createElement("a");
+      link.download = `undangan-${getUserCode().toLowerCase()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Gambar undangan berhasil diunduh!");
+    }
+
+    // Saluran bawah: klik -> buka saluran saat ini -> otomatis maju ke saluran berikutnya
+    function getBottomIdx() {
+      const idx = parseInt(localStorage.getItem(STORE.BOTTOM_IDX) || "0", 10);
+      return Number.isNaN(idx) ? 0 : idx;
+    }
+
+    function renderBottomChannels() {
+      const idx = getBottomIdx();
+      const total = CONFIG.BOTTOM_CHANNELS.length;
+      const sisa = total - idx;
+      const textEl = document.getElementById("channelStepText");
+      const btnEl = document.getElementById("channelStepBtn");
+
+      if (sisa > 0) {
+        textEl.textContent = `Ikuti ${sisa} saluran WA lagi dan dapatkan Rp10.000`;
+        btnEl.style.display = "inline-block";
+        btnEl.textContent = "Ikuti saluran";
+      } else {
+        textEl.textContent = "Stok tugas tambahan telah habis. Silahkan kembali lagi nanti!";
+        btnEl.style.display = "none";
+      }
+    }
+
+    function openNextChannelTask() {
+      const idx = getBottomIdx();
+      const list = CONFIG.BOTTOM_CHANNELS;
+      if (idx >= list.length) {
+        renderBottomChannels();
+        return;
+      }
+
+      const target = list[idx];
+      const next = idx + 1;
+      localStorage.setItem(STORE.BOTTOM_IDX, String(next));
+
+      if (CONFIG.STEP_BONUS > 0) {
+        setBalance(getBalance() + CONFIG.STEP_BONUS);
+      }
+
+      renderBottomChannels();
+      showToast(`Membuka saluran ${next}/${list.length}...`);
+      window.open(target, "_blank", "noopener,noreferrer");
+    }
+
+    // Saluran di pojok: klik -> buka saluran & berganti ke saluran berikutnya
+    function openCornerChannel() {
+      const list = CONFIG.CORNER_CHANNELS;
+      if (!list.length) return;
+      const cur = parseInt(localStorage.getItem(STORE.CORNER_IDX) || "0", 10) || 0;
+      const url = list[cur % list.length];
+      localStorage.setItem(STORE.CORNER_IDX, String((cur + 1) % list.length));
+      showToast("Membuka saluran info...");
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Saluran redeem
+    function openRedeemChannelLink(e) {
+      if (e) e.preventDefault();
+      showToast("Membuka saluran kode redeem...");
+      window.open(CONFIG.REDEEM_CHANNEL, "_blank", "noopener,noreferrer");
+    }
+
+    // Kode redeem
+    function handleRedeem() {
+      const input = document.getElementById("redeemInput");
+      const code = (input.value || "").trim().toUpperCase();
+      if (!code) {
+        showToast("Masukkan kode redeem terlebih dahulu.");
+        return;
+      }
+
+      const reward = CONFIG.REDEEM_CODES[code];
+      if (!reward) {
+        showToast("Kode redeem tidak valid atau sudah berakhir.");
+        return;
+      }
+
+      const used = JSON.parse(localStorage.getItem(STORE.USED_REDEEM) || "[]");
+      if (used.includes(code)) {
+        showToast("Kode redeem ini sudah pernah kamu pakai.");
+        return;
+      }
+
+      used.push(code);
+      localStorage.setItem(STORE.USED_REDEEM, JSON.stringify(used));
+      setBalance(getBalance() + reward);
+      input.value = "";
+      showToast(`Berhasil klaim ${formatRp(reward)}!`);
+    }
+
+    function handleWithdraw() {
+      const bal = getBalance();
+      if (bal < CONFIG.MIN_WITHDRAW) {
+        showToast(`Minimal pencairan adalah ${formatRp(CONFIG.MIN_WITHDRAW)}.`);
+        return;
+      }
+      showToast(`Permintaan pencairan ${formatRp(bal)} siap diproses.`);
+    }
+
+    // Ticker pencairan di atas bergerak maju bergantian
+    function initTicker() {
+      const box = document.getElementById("tickerBox");
+      let i = parseInt(localStorage.getItem(STORE.TICKER_IDX) || "0", 10) || 0;
+      box.textContent = CONFIG.PAYOUT_FEED[i % CONFIG.PAYOUT_FEED.length];
+
+      setInterval(() => {
+        i = (i + 1) % CONFIG.PAYOUT_FEED.length;
+        localStorage.setItem(STORE.TICKER_IDX, String(i));
+        box.textContent = CONFIG.PAYOUT_FEED[i];
+      }, 3200);
+    }
+
+    renderBalance();
+    renderUserLink();
+    renderBottomChannels();
+    initTicker();
+  </script>
+</body>
+</html>
